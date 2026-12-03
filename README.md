@@ -11,8 +11,11 @@ once it is due. A price set while the stock's market was closed is never used, a
 cannot strand a position: the lender's share goes to a fallback address it names, and the holder's share waits in the
 position token.
 
-**Status: draft, submitted as [ethereum/ERCs#2109](https://github.com/ethereum/ERCs/pull/2109).** The text is in
-[`ERCS/erc-8465.md`](ERCS/erc-8465.md). The editors assigned it ERC-8465 on 2026-10-27. Discussion: [Ethereum
+**Status: Draft, on ethereum/ERCs master:
+[`ERCS/erc-8465.md`](https://github.com/ethereum/ERCs/blob/master/ERCS/erc-8465.md).** Merged on 2026-12-01
+([ethereum/ERCs#2109](https://github.com/ethereum/ERCs/pull/2109)), then updated by
+[#2280](https://github.com/ethereum/ERCs/pull/2280). The copy in [`ERCS/erc-8465.md`](ERCS/erc-8465.md) is master's at
+`f0c21dec`. The editors assigned it ERC-8465 on 2026-10-27. Discussion: [Ethereum
 Magicians](https://ethereum-magicians.org/t/erc-8465-credit-matched-liquidity/30039). The second revision (2026-10-21)
 takes in the review there by Zealynx: a timed hand-over to the lender when no price comes past the due date, a trading
 status that tells a session break from a halt and from a delisting or a redemption, and a fix so that a position whose
@@ -24,10 +27,10 @@ quote covers what is owed gives the position token to the holder, not to the len
 
 ## Why
 
-Lending against pool positions and leveraged liquidity exist as products (Revert Lend lends against Uniswap v3
-positions, Extra Finance offers leveraged liquidity, EulerSwap borrows the output side of a swap just in time), each with
-its own contracts and events, and none is a proposed standard. This draft fixes one interface for the case where the
-loan funds the position itself, and three rules where such lending has gone wrong:
+Lending against pool positions and loans that fund pool liquidity exist as products (Revert Lend lends against Uniswap
+v3 positions, Extra Finance lends to fund pool positions, EulerSwap borrows the output side of a swap just in time),
+each with its own contracts and events, and none is a proposed standard. This draft fixes one interface for the case
+where the loan funds the position itself, and three rules where such lending has gone wrong:
 
 - **Value from a feed, never from the pool.** Lenders that priced pool shares from the pool's own reserves have been
   drained by flash loans that moved those reserves.
